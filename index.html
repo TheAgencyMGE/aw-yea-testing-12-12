@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Vault Infiltration</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #000000;
+            font-family: 'Fira Code', monospace;
+            color: #00ff41;
+            overflow: hidden;
+            height: 100vh;
+        }
+        
+        /* Home Screen */
+        .home-screen {
+            display: flex;
+            height: 100vh;
+            background: #000000;
+        }
+        
+        .sidebar {
+            width: 300px;
+            background: #000000;
+            border-right: 2px solid #00ff41;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .logo {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #00ff41;
+            border: 2px solid #00ff41;
+            padding: 15px;
+            text-shadow: 0 0 10px #00ff41;
+        }
+        
+        .menu-section {
+            border: 1px solid #00ff41;
+            padding: 15px;
+            background: rgba(0, 255, 65, 0.05);
+        }
+        
+        .menu-section h3 {
+            color: #00ff41;
+            margin-bottom: 10px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+        
+        .menu-button {
+            width: 100%;
+            background: transparent;
+            border: 1px solid #00ff41;
+            color: #00ff41;
+            font-family: 'Fira Code', monospace;
+            padding: 10px;
+            margin: 5px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+        
+        .menu-button:hover {
+            background: #00ff41;
+            color: #000000;
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.7);
+        }
+        
+        .stats-display {
+            font-size: 11px;
+            color: #00ff41;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #000000;
+        }
+        
+        .welcome-text {
+            font-size: 32px;
+            font-weight: bold;
+            color: #00ff41;
+            text-shadow: 0 0 20px #00ff41;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: #00ff41;
+            opacity: 0.8;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .difficulty-cards {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .difficulty-card {
+            border: 2px solid #00ff41;
+            padding: 30px;
+            width: 250px;
+            background: rgba(0, 255, 65, 0.05);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .difficulty-card:hover {
+            background: rgba(0, 255, 65, 0.1);
+            box-shadow: 0 0 25px rgba(0, 255, 65, 0.5);
+        }
+        
+        .difficulty-card h3 {
+            color: #00ff41;
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        
+        .difficulty-card p {
+            color: #00ff41;
+            opacity: 0.8;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        
+        .difficulty-features {
+            list-style: none;
+            font-size: 11px;
+            color: #00ff41;
+        }
+        
+        .difficulty-features li {
+            margin-bottom: 5px;
+            opacity: 0.7;
+        }
+        
+        /* Terminal */
+        .terminal {
+            background: #000000;
+            border: 2px solid #00ff41;
+            margin: 10px;
+            height: calc(100vh - 20px);
+            display: none;
+            flex-direction: column;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.3);
+        }
+        
+        .terminal-header {
+            background: linear-gradient(90deg, #00ff41, #00cc33);
+            color: #000000;
+            padding: 10px 20px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+        
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+            font-size: 10px;
+        }
+        
+        .status-item {
+            text-align: center;
+        }
+        
+        .indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ff4444;
+            margin: 0 auto 3px;
+            animation: pulse 2s infinite;
+        }
+        
+        .indicator.green { background: #00ff41; }
+        .indicator.blue { background: #4fc3f7; }
+        .indicator.orange { background: #ff9800; }
+        .indicator.red { background: #ff4444; }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .output {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: #000000;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+        
+        .input-area {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            background: #000000;
+            border-top: 1px solid #00ff41;
+        }
+        
+        .prompt {
+            color: #00ff41;
+            margin-right: 10px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        #commandInput {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #00ff41;
+            font-family: 'Fira Code', monospace;
+            font-size: 12px;
+            outline: none;
+            caret-color: #00ff41;
+        }
+        
+        /* Text Colors */
+        .character-message { color: #ff9800; font-weight: bold; }
+        .system-message { color: #4fc3f7; }
+        .error { color: #ff4444; font-weight: bold; }
+        .success { color: #00ff41; font-weight: bold; }
+        .warning { color: #ff9800; font-weight: bold; }
+        .input-echo { color: #00ff41; opacity: 0.8; }
+        .data { color: #4fc3f7; opacity: 0.9; }
+        .alert { color: #ff4444; background: rgba(255, 68, 68, 0.1); padding: 5px; }
+        
+        /* Progress and UI Elements */
+        .progress-bar {
+            width: 100%;
+            height: 15px;
+            background: #000000;
+            border: 1px solid #00ff41;
+            margin: 8px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff41, #4fc3f7);
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .skill-tree {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .skill {
+            border: 1px solid #00ff41;
+            padding: 10px;
+            text-align: center;
+            font-size: 10px;
+            background: rgba(0, 255, 65, 0.05);
+        }
+        
+        .skill.unlocked {
+            background: rgba(0, 255, 65, 0.2);
+            color: #00ff41;
+        }
+        
+        .inventory {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        
+        .item {
+            border: 1px solid #00ff41;
+            padding: 5px 10px;
+            font-size: 10px;
+            background: rgba(0, 255, 65, 0.1);
+        }
+        
+        .ascii-art {
+            font-family: monospace;
+            font-size: 8px;
+            line-height: 1;
+            color: #00ff41;
+            opacity: 0.3;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .network-map {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 5px;
+            margin: 15px 0;
+        }
+        
+        .network-node {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #00ff41;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            background: rgba(0, 255, 65, 0.05);
+        }
+        
+        .network-node.compromised {
+            background: rgba(0, 255, 65, 0.3);
+            color: #00ff41;
+        }
+        
+        .network-node.target {
+            background: rgba(255, 68, 68, 0.3);
+            color: #ff4444;
+        }
+        
+        .hidden { display: none; }
+        
+        @media (max-width: 768px) {
+            .home-screen { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; }
+            .difficulty-cards { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Home Screen -->
+    <div id="homeScreen" class="home-screen">
+        <div class="sidebar">
+            <div class="logo">
+                NEXUS TERMINAL
+            </div>
+            
+            <div class="menu-section">
+                <h3>Mission Stats</h3>
+                <div class="stats-display">
+                    <div>Missions Completed: <span id="missionsCompleted">0</span></div>
+                    <div>Success Rate: <span id="successRate">0%</span></div>
+                    <div>Experience Points: <span id="experiencePoints">0</span></div>
+                    <div>Security Clearance: <span id="securityLevel">NONE</span></div>
+                </div>
+            </div>
+            
+            <div class="menu-section">
+                <h3>Quick Actions</h3>
+                <button class="menu-button" onclick="showTutorial()">Tutorial</button>
+                <button class="menu-button" onclick="showCredits()">Credits</button>
+                <button class="menu-button" onclick="resetProgress()">Reset Progress</button>
+                <button class="menu-button" onclick="exportSave()">Export Save</button>
+                <button class="menu-button" onclick="importSave()">Load Save</button>
+                <input type="file" id="saveFileInput" accept=".json" style="display: none;" onchange="loadSaveFile(event)">
+            </div>
+            
+            <div class="menu-section">
+                <h3>System Status</h3>
+                <div class="stats-display">
+                    <div>Network: SECURE</div>
+                    <div>Encryption: AES-256</div>
+                    <div>Firewall: ACTIVE</div>
+                    <div>Intrusion Detection: ON</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="welcome-text">CYBER VAULT INFILTRATION</div>
+            <div class="subtitle">Select Your Operation Parameters</div>
+            
+            <div class="difficulty-cards">
+                <div class="difficulty-card" onclick="startGame('easy')">
+                    <h3>Novice Operative</h3>
+                    <p>Perfect for beginners learning the basics of cybersecurity and penetration testing.</p>
+                    <ul class="difficulty-features">
+                        <li>Simplified command structure</li>
+                        <li>Guided tutorials and hints</li>
+                        <li>Basic security layers</li>
+                        <li>Friendly team assistance</li>
+                        <li>Extended time limits</li>
+                    </ul>
+                </div>
+                
+                <div class="difficulty-card" onclick="startGame('hard')">
+                    <h3>Elite Hacker</h3>
+                    <p>Advanced mode with realistic penetration testing tools and complex security systems.</p>
+                    <ul class="difficulty-features">
+                        <li>Professional hacking tools</li>
+                        <li>Complex multi-layer security</li>
+                        <li>Realistic time pressure</li>
+                        <li>Advanced countermeasures</li>
+                        <li>Minimal guidance</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="ascii-art">
+                ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░<br>
+                ░░██░░░░██░░██████░░██████░░██░░██░░░░<br>
+                ░░██░░░░██░░██░░██░░██░░░░░░██████░░░░<br>
+                ░░██████░░░░██████░░██████░░██░░██░░░░<br>
+                ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+            </div>
+        </div>
+    </div>
+    
+    <!-- Terminal -->
+    <div id="terminal" class="terminal">
+        <div class="terminal-header">
+            <span>NEXUS SECURITY TERMINAL v3.2.1 - CLASSIFIED ACCESS</span>
+            <div class="status-grid">
+                <div class="status-item">
+                    <div class="indicator" id="networkStatus"></div>
+                    <div>NET</div>
+                </div>
+                <div class="status-item">
+                    <div class="indicator" id="securityStatus"></div>
+                    <div>SEC</div>
+                </div>
+                <div class="status-item">
+                    <div class="indicator" id="systemStatus"></div>
+                    <div>SYS</div>
+                </div>
+                <div class="status-item">
+                    <div class="indicator" id="encryptionStatus"></div>
+                    <div>ENC</div>
+                </div>
+                <div class="status-item">
+                    <div class="indicator" id="accessStatus"></div>
+                    <div>ACC</div>
+                </div>
+                <div class="status-item">
+                    <div class="indicator" id="alertStatus"></div>
+                    <div>ALT</div>
+                </div>
+            </div>
+        </div>
+        <div id="output" class="output"></div>
+        <div class="input-area">
+            <span class="prompt" id="promptText">root@nexus:~$</span>
+            <input type="text" id="commandInput" autocomplete="off" spellcheck="false">
+        </div>
+    </div>
+
+    <script>
+        // Enhanced Game State
+        let gameState = {
+            mode: 'easy',
+            stage: 0,
+            hackingProgress: 0,
+            accessLevel: 0,
+            playerStats: {
+                experience: 0,
+                missionsCompleted: 0,
+                successRate: 0,
+                securityLevel: 'NONE'
+            },
+            characters: {
+                ghost: { 
+                    name: "Ghost", 
+                    trust: 50, 
+                    specialty: "Network Reconnaissance",
+                    status: "online",
+                    lastContact: Date.now()
+                },
+                nova: { 
+                    name: "Nova", 
+                    trust: 30, 
+                    specialty: "Social Engineering",
+                    status: "online",
+                    lastContact: Date.now()
+                },
+                cipher: { 
+                    name: "Cipher", 
+                    trust: 70, 
+                    specialty: "Cryptography",
+                    status: "online",
+                    lastContact: Date.now()
+                },
+                phoenix: { 
+                    name: "Phoenix", 
+                    trust: 40, 
+                    specialty: "Exfiltration",
+                    status: "online",
+                    lastContact: Date.now()
+                }
+            },
+            inventory: [],
+            skills: {
+                reconnaissance: false,
+                exploitation: false,
+                cryptanalysis: false,
+                social_engineering: false,
+                privilege_escalation: false,
+                persistence: false,
+                evasion: false,
+                exfiltration: false
+            },
+            networkMap: Array(64).fill().map((_, i) => ({
+                id: i,
+                type: i === 63 ? 'target' : 'node',
+                compromised: false,
+                difficulty: Math.floor(Math.random() * 5) + 1
+            })),
+            commands: {},
+            vaultLayers: [
+                { name: 'perimeter', bypassed: false, difficulty: 1 },
+                { name: 'firewall', bypassed: false, difficulty: 2 },
+                { name: 'ids', bypassed: false, difficulty: 3 },
+                { name: 'encryption', bypassed: false, difficulty: 4 },
+                { name: 'biometric', bypassed: false, difficulty: 5 },
+                { name: 'quantum', bypassed: false, difficulty: 6 },
+                { name: 'ai_defense', bypassed: false, difficulty: 7 },
+                { name: 'core', bypassed: false, difficulty: 8 }
+            ],
+            currentLayer: 0,
+            timeRemaining: 1800, // 30 minutes
+            alertLevel: 0,
+            stealthMode: false,
+            backdoors: [],
+            discoveredVulns: [],
+            activeProcesses: [],
+            commandHistory: []
+        };
+
+        // Load saved progress
+        function loadProgress() {
+            const saved = localStorage.getItem('nexus_hacker_save');
+            if (saved) {
+                const data = JSON.parse(saved);
+                gameState.playerStats = { ...gameState.playerStats, ...data.playerStats };
+                updateStatsDisplay();
+            }
+        }
+
+        // Save progress
+        function saveProgress() {
+            const saveData = {
+                playerStats: gameState.playerStats,
+                timestamp: Date.now()
+            };
+            localStorage.setItem('nexus_hacker_save', JSON.stringify(saveData));
+        }
+
+        function updateStatsDisplay() {
+            document.getElementById('missionsCompleted').textContent = gameState.playerStats.missionsCompleted;
+            document.getElementById('successRate').textContent = gameState.playerStats.successRate + '%';
+            document.getElementById('experiencePoints').textContent = gameState.playerStats.experience;
+            document.getElementById('securityLevel').textContent = gameState.playerStats.securityLevel;
+        }
+
+        function startGame(mode) {
+            gameState.mode = mode;
+            gameState.timeRemaining = mode === 'hard' ? 1200 : 1800; // 20 or 30 minutes
+            
+            document.getElementById('homeScreen').style.display = 'none';
+            document.getElementById('terminal').style.display = 'flex';
+            
+            initializeCommands();
+            initializeGameTimer();
+            
+            setTimeout(() => {
+                displayBootSequence();
+            }, 500);
+            
+            document.getElementById('commandInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    const command = this.value.trim();
+                    if (command) {
+                        gameState.commandHistory.unshift(command);
+                        processCommand(command.toLowerCase());
+                    }
+                    this.value = '';
+                }
+            });
+            
+            // Command history with arrow keys
+            let historyIndex = -1;
+            document.getElementById('commandInput').addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    if (historyIndex < gameState.commandHistory.length - 1) {
+                        historyIndex++;
+                        this.value = gameState.commandHistory[historyIndex];
+                    }
+                } else if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    if (historyIndex > 0) {
+                        historyIndex--;
+                        this.value = gameState.commandHistory[historyIndex];
+                    } else if (historyIndex === 0) {
+                        historyIndex = -1;
+                        this.value = '';
+                    }
+                }
+            });
+            
+            document.getElementById('commandInput').focus();
+        }
+
+        function initializeCommands() {
+            if (gameState.mode === 'easy') {
+                gameState.commands = {
+                    'help': 'Display available commands and usage',
+                    'scan': 'Scan target network for vulnerabilities',
+                    'hack [target]': 'Attempt to compromise specified target',
+                    'status': 'Show mission progress and system status',
+                    'inventory': 'Display collected tools and data',
+                    'talk [character]': 'Communicate with team members',
+                    'exploit [vuln]': 'Use discovered vulnerabilities',
+                    'decrypt [file]': 'Decrypt encrypted files',
+                    'bypass [system]': 'Bypass security measures',
+                    'stealth': 'Toggle stealth mode on/off',
+                    'map': 'Display network topology',
+                    'skills': 'Show skill progression',
+                    'home': 'Return to main menu'
+                };
+            } else {
+                gameState.commands = {
+                    'help': 'Display available commands',
+                    'nmap [target]': 'Network mapping and port scanning',
+                    'sqlmap [url]': 'SQL injection exploitation tool',
+                    'metasploit [exploit]': 'Advanced penetration framework',
+                    'burpsuite [target]': 'Web application security testing',
+                    'hashcat [hash]': 'Password cracking utility',
+                    'wireshark': 'Network protocol analyzer',
+                    'john [wordlist]': 'Password cracking tool',
+                    'aircrack [network]': 'Wireless security auditing',
+                    'social [target]': 'Social engineering tactics',
+                    'backdoor [system]': 'Install persistent access',
+                    'escalate': 'Privilege escalation techniques',
+                    'pivoting [host]': 'Lateral movement through network',
+                    'exfiltrate [data]': 'Data extraction protocols',
+                    'cover_tracks': 'Remove evidence of intrusion',
+                    'c2 [command]': 'Command and control operations',
+                    'payload [type]': 'Generate malicious payloads',
+                    'recon [target]': 'Passive information gathering',
+                    'osint [subject]': 'Open source intelligence',
+                    'home': 'Return to main menu'
+                };
+            }
+        }
+
+        function initializeGameTimer() {
+            const timer = setInterval(() => {
+                gameState.timeRemaining--;
+                if (gameState.timeRemaining <= 0) {
+                    clearInterval(timer);
+                    gameOver('time');
+                } else if (gameState.timeRemaining <= 300) { // 5 minutes warning
+                    updatePrompt('CRITICAL');
+                } else if (gameState.timeRemaining <= 600) { // 10 minutes warning
+                    updatePrompt('WARNING');
+                }
+            }, 1000);
+        }
+
+        function updatePrompt(status) {
+            const prompt = document.getElementById('promptText');
+            const timeMin = Math.floor(gameState.timeRemaining / 60);
+            const timeSec = gameState.timeRemaining % 60;
+            
+            if (status === 'CRITICAL') {
+                prompt.textContent = `[CRITICAL-${timeMin}:${timeSec.toString().padStart(2, '0')}]$`;
+                prompt.style.color = '#ff4444';
+            } else if (status === 'WARNING') {
+                prompt.textContent = `[WARNING-${timeMin}:${timeSec.toString().padStart(2, '0')}]$`;
+                prompt.style.color = '#ff9800';
+            } else {
+                prompt.textContent = `root@nexus:~$`;
+                prompt.style.color = '#00ff41';
+            }
+        }
+
+        function displayBootSequence() {
+            const bootMessages = [
+                "NEXUS SECURITY SYSTEM v3.2.1 INITIALIZING...",
+                "Loading kernel modules... [OK]",
+                "Starting network interfaces... [OK]", 
+                "Initializing encryption protocols... [OK]",
+                "Loading intrusion detection system... [OK]",
+                "Establishing secure connections... [OK]",
+                "",
+                ">>> CLASSIFIED SYSTEM ACCESS GRANTED <<<",
+                "",
+                "WARNING: All activities are monitored and logged.",
+                "Unauthorized access is strictly prohibited.",
+                "",
+                "Connecting to team communication channels..."
+            ];
+            
+            let i = 0;
+            function displayNext() {
+                if (i < bootMessages.length) {
+                    if (bootMessages[i] === "") {
+                        addOutput("");
+                    } else {
+                        typeText(bootMessages[i], 'system-message', 20);
+                    }
+                    i++;
+                    setTimeout(displayNext, 800);
+                } else {
+                    setTimeout(introduceCharacters, 1000);
+                }
+            }
+            displayNext();
+        }
+
+        function typeText(text, className = '', delay = 20) {
+            const output = document.getElementById('output');
+            const div = document.createElement('div');
+            if (className) div.className = className;
+            
+            output.appendChild(div);
+            output.scrollTop = output.scrollHeight;
+            
+            let i = 0;
+            function type() {
+                if (i < text.length) {
+                    div.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, delay);
+                    output.scrollTop = output.scrollHeight;
+                }
+            }
+            type();
+        }
+
+        function addOutput(text, className = '') {
+            const output = document.getElementById('output');
+            const div = document.createElement('div');
+            if (className) div.className = className;
+            div.textContent = text;
+            output.appendChild(div);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function addHTML(html, className = '') {
+            const output = document.getElementById('output');
+            const div = document.createElement('div');
+            if (className) div.className = className;
+            div.innerHTML = html;
+            output.appendChild(div);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function introduceCharacters() {
+            typeText(">>> Encrypted team channel established <<<", 'system-message');
+            
+            setTimeout(() => {
+                if (gameState.mode === 'easy') {
+                    typeText("=== TUTORIAL: Getting Started ===", 'success');
+                    setTimeout(() => {
+                        typeText("Welcome to your first cyber infiltration mission!", 'system-message');
+                        setTimeout(() => {
+                            typeText("Here's what you need to know:", 'data');
+                            setTimeout(() => {
+                                typeText("• Type 'help' to see all available commands", 'data');
+                                setTimeout(() => {
+                                    typeText("• Start with 'scan' to discover vulnerabilities", 'data');
+                                    setTimeout(() => {
+                                        typeText("• Use 'talk ghost' to get hints from your team", 'data');
+                                        setTimeout(() => {
+                                            typeText("• Check your progress with 'status'", 'data');
+                                            setTimeout(() => {
+                                                typeText("• Type 'hack' to attempt breaking through security layers", 'data');
+                                                setTimeout(() => {
+                                                    typeText("Remember: This is a learning experience. Don't be afraid to experiment!", 'success');
+                                                    setTimeout(() => {
+                                                        addOutput("");
+                                                        setTimeout(() => {
+                                                            introduceTeam();
+                                                        }, 1000);
+                                                    }, 1500);
+                                                }, 1500);
+                                            }, 1500);
+                                        }, 1500);
+                                    }, 1500);
+                                }, 1500);
+                            }, 1500);
+                        }, 1500);
+                    }, 1000);
+                } else {
+                    introduceTeam();
+                }
+            }, 1000);
+        }
+
+        function introduceTeam() {
+            typeText("[GHOST]: Operative online. I have eyes on the target network perimeter.", 'character-message');
+            setTimeout(() => {
+                typeText("[NOVA]: Social engineering assets in position. Ready to provide insider access.", 'character-message');
+                setTimeout(() => {
+                    typeText("[CIPHER]: Cryptographic analysis systems ready. All encryption protocols mapped.", 'character-message');
+                    setTimeout(() => {
+                        typeText("[PHOENIX]: Exfiltration routes secured. Emergency protocols active.", 'character-message');
+                        setTimeout(() => {
+                            addOutput("");
+                            typeText(">>> MISSION BRIEFING <<<", 'system-message');
+                            typeText("TARGET: NEXUS VAULT SECURITY SYSTEM", 'data');
+                            typeText("OBJECTIVE: Infiltrate and extract classified data", 'data');
+                            typeText("SECURITY LAYERS: 8 (Perimeter -> Core)", 'data');
+                            typeText("TIME LIMIT: " + Math.floor(gameState.timeRemaining / 60) + " minutes", 'warning');
+                            addOutput("");
+                            if (gameState.mode === 'easy') {
+                                typeText("💡 BEGINNER TIP: Start by typing 'scan' to analyze the target!", 'warning');
+                                typeText("💡 Need help? Type 'talk ghost' for guidance anytime!", 'warning');
+                            } else {
+                                typeText("Type 'help' to view available commands.", 'system-message');
+                                typeText("Type 'scan' to begin reconnaissance.", 'system-message');
+                            }
+                            gameState.stage = 1;
+                            updateIndicators();
+                        }, 2000);
+                    }, 1500);
+                }, 1500);
+            }, 1500);
+        }
+
+        function processCommand(command) {
+            addOutput(`${document.getElementById('promptText').textContent} ${command}`, 'input-echo');
+            
+            const args = command.split(' ');
+            const cmd = args[0];
+            const target = args.slice(1).join(' ');
+            
+            // Simulate command processing delay
+            setTimeout(() => {
+                executeCommand(cmd, target, args);
+            }, Math.random() * 200 + 100);
+        }
+
+        function executeCommand(cmd, target, args) {
+            switch (cmd) {
+                case 'help':
+                    showHelp();
+                    break;
+                case 'scan':
+                case 'nmap':
+                    scanTarget(target);
+                    break;
+                case 'hack':
+                case 'metasploit':
+                case 'sqlmap':
+                    attemptHack(target);
+                    break;
+                case 'status':
+                    showStatus();
+                    break;
+                case 'inventory':
+                    showInventory();
+                    break;
+                case 'skills':
+                    showSkills();
+                    break;
+                case 'map':
+                    showNetworkMap();
+                    break;
+                case 'talk':
+                    if (target) {
+                        talkToCharacter(target);
+                    } else {
+                        addOutput("Usage: talk [character] - Available: ghost, nova, cipher, phoenix", 'error');
+                    }
+                    break;
+                case 'exploit':
+                case 'burpsuite':
+                    useExploit(target);
+                    break;
+                case 'decrypt':
+                case 'hashcat':
+                case 'john':
+                    decryptTarget(target);
+                    break;
+                case 'bypass':
+                case 'social':
+                    bypassSecurity(target);
+                    break;
+                case 'stealth':
+                    toggleStealth();
+                    break;
+                case 'escalate':
+                    escalatePrivileges();
+                    break;
+                case 'backdoor':
+                    plantBackdoor(target);
+                    break;
+                case 'exfiltrate':
+                    if (gameState.currentLayer >= gameState.vaultLayers.length - 1) {
+                        exfiltrateData();
+                    } else {
+                        addOutput("Access denied. Must breach core security layer first.", 'error');
+                    }
+                    break;
+                case 'wireshark':
+                    analyzeTraffic();
+                    break;
+                case 'aircrack':
+                    crackWireless(target);
+                    break;
+                case 'pivoting':
+                    lateralMovement(target);
+                    break;
+                case 'cover_tracks':
+                    coverTracks();
+                    break;
+                case 'c2':
+                    commandControl(target);
+                    break;
+                case 'payload':
+                    generatePayload(target);
+                    break;
+                case 'recon':
+                    reconnaissance(target);
+                    break;
+                case 'osint':
+                    osintGathering(target);
+                    break;
+                case 'home':
+                    returnHome();
+                    break;
+                default:
+                    addOutput(`Command not recognized: ${cmd}`, 'error');
+                    addOutput("Type 'help' for available commands.", 'system-message');
+            }
+        }
+
+        function showHelp() {
+            addOutput("=== NEXUS TERMINAL COMMANDS ===", 'success');
+            addOutput("");
+            Object.entries(gameState.commands).forEach(([cmd, desc]) => {
+                addOutput(`  ${cmd.padEnd(20)} ${desc}`, 'data');
+            });
+            addOutput("");
+            addOutput("=== SPECIAL OPERATIONS ===", 'success');
+            addOutput("  TAB                  Auto-complete commands", 'data');
+            addOutput("  UP/DOWN ARROW        Command history", 'data');
+            addOutput("  CTRL+C               Interrupt current operation", 'data');
+            addOutput("");
+            if (gameState.mode === 'easy') {
+                addOutput("=== BEGINNER'S GUIDE ===", 'warning');
+                addOutput("🎯 RECOMMENDED SEQUENCE:", 'success');
+                addOutput("1. 'scan' - Find vulnerabilities in the target system", 'data');
+                addOutput("2. 'hack' - Attack security layers one by one", 'data');
+                addOutput("3. 'status' - Check your progress and alert level", 'data');
+                addOutput("4. 'talk [teammate]' - Get hints and assistance", 'data');
+                addOutput("5. 'exfiltrate' - Complete mission when all layers are breached", 'data');
+                addOutput("", '');
+                addOutput("💡 TIPS:", 'success');
+                addOutput("• Use 'stealth' if you're being detected too much", 'data');
+                addOutput("• 'exploit' specific vulnerabilities for better success rates", 'data');
+                addOutput("• Check 'inventory' for useful tools you've collected", 'data');
+                addOutput("• Your team members give different types of help!", 'data');
+            } else {
+                addOutput("=== ADVANCED TACTICS ===", 'warning');
+                addOutput("Combine commands for complex attacks:", 'data');
+                addOutput("Example: recon -> nmap -> sqlmap -> escalate -> exfiltrate", 'data');
+            }
+        }
+
+        function scanTarget(target) {
+            addOutput("Initiating comprehensive network scan...", 'system-message');
+            if (gameState.mode === 'easy') {
+                addOutput("🎯 TUTORIAL: Scanning helps you discover security weaknesses!", 'success');
+            }
+            showProgressBar("Scanning Network Infrastructure", () => {
+                addOutput("=== SCAN RESULTS ===", 'success');
+                addOutput(`Target Network: NEXUS-CORP-INTERNAL`, 'data');
+                addOutput(`Security Layers Detected: ${gameState.vaultLayers.length}`, 'data');
+                addOutput(`Current Layer: ${gameState.vaultLayers[gameState.currentLayer].name.toUpperCase()}`, 'data');
+                addOutput(`Difficulty Rating: ${gameState.vaultLayers[gameState.currentLayer].difficulty}/10`, 'data');
+                addOutput("");
+                
+                // Discover random vulnerabilities
+                const vulnerabilities = [
+                    "CVE-2021-44228: Log4j Remote Code Execution",
+                    "CVE-2021-34527: PrintNightmare Privilege Escalation", 
+                    "CVE-2020-1472: Zerologon Authentication Bypass",
+                    "CVE-2019-0708: BlueKeep Remote Desktop Vulnerability",
+                    "Weak SSL/TLS Configuration Detected",
+                    "Default Credentials on Admin Panel",
+                    "Unpatched SMB Service Running",
+                    "SQL Injection in Login Form"
+                ];
+                
+                const foundVulns = vulnerabilities.slice(0, Math.floor(Math.random() * 3) + 1);
+                if (foundVulns.length > 0) {
+                    addOutput("VULNERABILITIES DISCOVERED:", 'warning');
+                    foundVulns.forEach(vuln => {
+                        addOutput(`  • ${vuln}`, 'warning');
+                        if (!gameState.discoveredVulns.includes(vuln)) {
+                            gameState.discoveredVulns.push(vuln);
+                        }
+                    });
+                    addOutput("");
+                    if (gameState.mode === 'easy') {
+                        addOutput("💡 TIP: You can use 'exploit [vulnerability]' to attack these weaknesses!", 'success');
+                    }
+                }
+                
+                // Open ports
+                addOutput("OPEN PORTS:", 'data');
+                const ports = [22, 80, 443, 3389, 445, 1433, 3306];
+                const openPorts = ports.filter(() => Math.random() > 0.6);
+                openPorts.forEach(port => {
+                    const services = {22: 'SSH', 80: 'HTTP', 443: 'HTTPS', 3389: 'RDP', 445: 'SMB', 1433: 'MSSQL', 3306: 'MySQL'};
+                    addOutput(`  ${port}/tcp  ${services[port] || 'Unknown'}`, 'data');
+                });
+                
+                if (gameState.mode === 'easy') {
+                    addOutput("");
+                    addOutput("📚 NEXT STEPS: Try 'hack' to attack the current security layer, or 'talk ghost' for advice!", 'warning');
+                }
+                
+                gameState.hackingProgress += 5;
+                updateIndicators();
+            });
+        }
+
+        function attemptHack(target) {
+            if (gameState.currentLayer >= gameState.vaultLayers.length) {
+                addOutput("All security layers breached! Use 'exfiltrate' to complete mission.", 'success');
+                return;
+            }
+
+            const layer = gameState.vaultLayers[gameState.currentLayer];
+            addOutput(`Attempting to breach ${layer.name.toUpperCase()} security layer...`, 'warning');
+            
+            if (gameState.mode === 'easy') {
+                addOutput("🎯 TUTORIAL: Hacking attempts security layers one by one!", 'success');
+                addOutput("💡 TIP: If this fails, try 'stealth' mode or get help from your team!", 'data');
+            }
+            
+            // Increase alert level
+            gameState.alertLevel += Math.random() * 20;
+            if (gameState.alertLevel > 100) gameState.alertLevel = 100;
+            
+            showProgressBar(`Exploiting ${layer.name}`, () => {
+                const baseSuccess = gameState.mode === 'hard' ? 0.3 : 0.6;
+                const skillBonus = gameState.skills.exploitation ? 0.2 : 0;
+                const stealthBonus = gameState.stealthMode ? 0.15 : 0;
+                const successChance = baseSuccess + skillBonus + stealthBonus;
+                
+                const success = Math.random() < successChance;
+                
+                if (success) {
+                    addOutput(`SUCCESS! ${layer.name.toUpperCase()} layer compromised!`, 'success');
+                    layer.bypassed = true;
+                    gameState.currentLayer++;
+                    gameState.hackingProgress += 15;
+                    gameState.playerStats.experience += 100;
+                    
+                    // Unlock skills
+                    if (!gameState.skills.exploitation && Math.random() > 0.5) {
+                        gameState.skills.exploitation = true;
+                        addOutput("SKILL UNLOCKED: Advanced Exploitation Techniques", 'success');
+                        addToInventory("Exploit Framework");
+                    }
+                    
+                    if (gameState.mode === 'easy') {
+                        addOutput("🎉 Great job! You're getting better at this!", 'success');
+                        if (gameState.currentLayer < gameState.vaultLayers.length) {
+                            addOutput("📚 NEXT: Try 'status' to see your progress, or 'hack' again for the next layer!", 'warning');
+                        }
+                    }
+                    
+                    updateIndicators();
+                    
+                    if (gameState.currentLayer >= gameState.vaultLayers.length) {
+                        addOutput(">>> VAULT CORE ACCESS ACHIEVED! <<<", 'success');
+                        addOutput("All security layers have been bypassed!", 'success');
+                        if (gameState.mode === 'easy') {
+                            addOutput("🏆 CONGRATULATIONS! You've successfully infiltrated the system!", 'success');
+                            addOutput("📚 FINAL STEP: Type 'exfiltrate' to steal the data and complete your mission!", 'warning');
+                        } else {
+                            addOutput("Use 'exfiltrate' to retrieve classified data and complete mission.", 'system-message');
+                        }
+                    } else {
+                        addOutput(`Next target: ${gameState.vaultLayers[gameState.currentLayer].name.toUpperCase()}`, 'data');
+                    }
+                } else {
+                    addOutput(`FAILED! Intrusion attempt detected by security systems.`, 'error');
+                    addOutput("Security alert level increased.", 'warning');
+                    if (gameState.mode === 'easy') {
+                        addOutput("💡 DON'T GIVE UP! Try 'stealth' to reduce detection, or 'talk nova' for social engineering help!", 'warning');
+                        if (gameState.discoveredVulns.length > 0) {
+                            addOutput("💡 HINT: Use 'exploit' with a vulnerability you discovered!", 'data');
+                        }
+                    }
+                    triggerSecurityResponse();
+                }
+            });
+        }
+
+        function showStatus() {
+            addOutput("=== MISSION STATUS ===", 'system-message');
+            addOutput(`Operation Mode: ${gameState.mode.toUpperCase()}`, 'data');
+            addOutput(`Time Remaining: ${Math.floor(gameState.timeRemaining / 60)}:${(gameState.timeRemaining % 60).toString().padStart(2, '0')}`, 'data');
+            addOutput(`Security Layers Breached: ${gameState.currentLayer}/${gameState.vaultLayers.length}`, 'data');
+            addOutput(`Overall Progress: ${Math.min(100, Math.floor(gameState.hackingProgress))}%`, 'data');
+            addOutput(`Alert Level: ${Math.floor(gameState.alertLevel)}%`, 'warning');
+            addOutput(`Stealth Mode: ${gameState.stealthMode ? 'ACTIVE' : 'INACTIVE'}`, gameState.stealthMode ? 'success' : 'data');
+            addOutput("");
+            
+            addOutput("=== SECURITY LAYERS ===", 'system-message');
+            gameState.vaultLayers.forEach((layer, index) => {
+                const status = layer.bypassed ? '[BYPASSED]' : (index === gameState.currentLayer ? '[CURRENT TARGET]' : '[SECURED]');
+                const statusClass = layer.bypassed ? 'success' : (index === gameState.currentLayer ? 'warning' : 'error');
+                addOutput(`  ${(index + 1).toString().padStart(2, '0')}. ${layer.name.toUpperCase().padEnd(15)} ${status}`, statusClass);
+            });
+            addOutput("");
+            
+            addOutput("=== TEAM STATUS ===", 'system-message');
+            Object.values(gameState.characters).forEach(char => {
+                const statusIcon = char.status === 'online' ? '●' : '○';
+                addOutput(`  ${statusIcon} ${char.name}: Trust ${char.trust}% - ${char.specialty}`, 'data');
+            });
+        }
+
+        function showInventory() {
+            addOutput("=== INVENTORY ===", 'system-message');
+            if (gameState.inventory.length === 0) {
+                addOutput("No items collected yet.", 'data');
+            } else {
+                addHTML('<div class="inventory">' + 
+                    gameState.inventory.map(item => `<div class="item">${item}</div>`).join('') + 
+                    '</div>');
+            }
+            
+            addOutput("");
+            addOutput("=== DISCOVERED VULNERABILITIES ===", 'system-message');
+            if (gameState.discoveredVulns.length === 0) {
+                addOutput("No vulnerabilities discovered yet.", 'data');
+            } else {
+                gameState.discoveredVulns.forEach(vuln => {
+                    addOutput(`  • ${vuln}`, 'warning');
+                });
+            }
+            
+            addOutput("");
+            addOutput("=== ACTIVE BACKDOORS ===", 'system-message');
+            if (gameState.backdoors.length === 0) {
+                addOutput("No backdoors installed.", 'data');
+            } else {
+                gameState.backdoors.forEach(backdoor => {
+                    addOutput(`  • ${backdoor.name} (${backdoor.access})`, 'success');
+                });
+            }
+        }
+
+        function showSkills() {
+            addOutput("=== SKILL PROGRESSION ===", 'system-message');
+            addHTML('<div class="skill-tree">' +
+                Object.entries(gameState.skills).map(([skill, unlocked]) => 
+                    `<div class="skill ${unlocked ? 'unlocked' : ''}">${skill.replace('_', ' ').toUpperCase()}</div>`
+                ).join('') +
+                '</div>');
+        }
+
+        function showNetworkMap() {
+            addOutput("=== NETWORK TOPOLOGY ===", 'system-message');
+            addHTML('<div class="network-map">' +
+                gameState.networkMap.map(node => 
+                    `<div class="network-node ${node.compromised ? 'compromised' : ''} ${node.type === 'target' ? 'target' : ''}">${node.id}</div>`
+                ).join('') +
+                '</div>');
+            
+            addOutput("");
+            addOutput("Legend: Green=Compromised, Red=Target, Gray=Unexplored", 'data');
+        }
+
+        function talkToCharacter(charName) {
+            const character = gameState.characters[charName];
+            if (!character) {
+                addOutput(`Unknown team member: ${charName}`, 'error');
+                addOutput("Available: ghost, nova, cipher, phoenix", 'data');
+                if (gameState.mode === 'easy') {
+                    addOutput("💡 TIP: Try 'talk ghost' for hacking advice, or 'talk nova' for social engineering!", 'success');
+                }
+                return;
+            }
+
+            character.lastContact = Date.now();
+            
+            const responses = {
+                ghost: gameState.mode === 'easy' ? [
+                    "Start with 'scan' to find vulnerabilities, then use 'hack' to break through security layers.",
+                    "If hacking fails, try 'stealth' mode - it reduces detection but takes longer.",
+                    "Use 'status' to check your progress and see which security layer you're attacking next.",
+                    "The 'exploit' command can use specific vulnerabilities you've discovered for better success rates.",
+                    "Don't forget to check your 'inventory' - you might have useful tools!"
+                ] : [
+                    "Network traffic analysis shows increased security patrols every 15 minutes.",
+                    "I've identified a potential backdoor in their legacy systems. Port 2222.",
+                    "Their firewall has a known vulnerability in the deep packet inspection module.",
+                    "Security cameras have blind spots in sectors 7 and 12. Use them wisely.",
+                    "I'm detecting encrypted communications. They might be onto us."
+                ],
+                nova: gameState.mode === 'easy' ? [
+                    "Try 'bypass' to use social engineering techniques - sometimes it's easier than brute force!",
+                    "If you're stuck, 'decrypt' can help you access encrypted files you've found.",
+                    "Remember, working as a team is key! Talk to cipher for encryption help or phoenix for escape routes.",
+                    "The 'map' command shows you network progress - very useful for planning your next move!",
+                    "Don't ignore the 'skills' menu - unlocking new abilities makes everything easier!"
+                ] : [
+                    "Just social engineered the security guard. Got temporary badge access: 'visitor2024'.",
+                    "Their employees are discussing a system maintenance window tonight at 2 AM.",
+                    "I overheard admin credentials being shared: username 'sysadmin', password 'N3xus!2024'.",
+                    "The cleaning staff has universal access cards. Perfect for physical infiltration.",
+                    "Found an insider willing to help. They'll disable cameras for 10 minutes on your signal."
+                ],
+                cipher: gameState.mode === 'easy' ? [
+                    "Use 'decrypt' when you find encrypted files - I can help break most encryption!",
+                    "If hacking is too risky, try different approaches like 'exploit' with specific vulnerabilities.",
+                    "Check your progress with 'status' - knowing your alert level is crucial for success!",
+                    "The 'stealth' command is your friend - it makes attacks quieter but slower.",
+                    "Remember: patience and multiple approaches are better than brute force!"
+                ] : [
+                    "Cryptographic analysis reveals they're using deprecated SHA-1 hashing. Exploitable.",
+                    "I've intercepted encrypted files. Working on decryption keys now.",
+                    "Their quantum encryption has a mathematical flaw in the entanglement protocol.",
+                    "Found plaintext passwords in memory dumps. Careless of them.",
+                    "The biometric system stores hash templates locally. We can forge them."
+                ],
+                phoenix: gameState.mode === 'easy' ? [
+                    "When you've broken through all security layers, use 'exfiltrate' to complete the mission!",
+                    "Keep an eye on your time with 'status' - don't let the clock run out!",
+                    "If things go wrong, remember that failure is part of learning. Try different strategies!",
+                    "Use 'inventory' to see what tools you've collected - they might be more useful than you think.",
+                    "The key to success is methodical progress: scan, hack, adapt, and repeat!"
+                ] : [
+                    "Exfiltration route alpha is compromised. Switching to backup route beta.",
+                    "Emergency extraction protocol ready. Say 'phoenix down' if you need immediate evac.",
+                    "I've established secure communication channels with three exit points.",
+                    "Police response time to this sector is 8 minutes average. Plan accordingly.",
+                    "Data mule vehicle is standing by 2 blocks north. Black sedan, license plate 'SEC-404'."
+                ]
+            };
+
+            const response = responses[charName][Math.floor(Math.random() * responses[charName].length)];
+            addOutput(`[${character.name.toUpperCase()}]: ${response}`, 'character-message');
+            
+            if (gameState.mode === 'easy') {
+                addOutput("💡 Remember: Your team is here to help! Ask us anytime you're stuck!", 'success');
+            }
+            
+            // Increase trust and add useful items
+            character.trust = Math.min(100, character.trust + 3);
+            
+            if (Math.random() > 0.7) {
+                const items = {
+                    ghost: ["Port Scanner", "Network Map", "Traffic Analyzer"],
+                    nova: ["Access Badge", "Social Profile", "Password List"],
+                    cipher: ["Decryption Key", "Hash Cracker", "Cipher Tool"],
+                    phoenix: ["Escape Route", "Burn Phone", "Cover Identity"]
+                };
+                const item = items[charName][Math.floor(Math.random() * items[charName].length)];
+                addToInventory(item);
+                addOutput(`[${character.name.toUpperCase()}] sent you: ${item}`, 'success');
+            }
+        }
+
+        function useExploit(target) {
+            if (gameState.discoveredVulns.length === 0) {
+                addOutput("No vulnerabilities available to exploit. Run 'scan' first.", 'error');
+                return;
+            }
+            
+            const vuln = target || gameState.discoveredVulns[Math.floor(Math.random() * gameState.discoveredVulns.length)];
+            addOutput(`Exploiting vulnerability: ${vuln}`, 'warning');
+            
+            showProgressBar("Executing Exploit", () => {
+                const success = Math.random() > 0.4;
+                if (success) {
+                    addOutput("Exploit successful! System compromised.", 'success');
+                    gameState.hackingProgress += 12;
+                    gameState.playerStats.experience += 75;
+                    
+                    // Compromise random network nodes
+                    const uncompromised = gameState.networkMap.filter(n => !n.compromised && n.type !== 'target');
+                    if (uncompromised.length > 0) {
+                        const node = uncompromised[Math.floor(Math.random() * uncompromised.length)];
+                        node.compromised = true;
+                        addOutput(`Network node ${node.id} compromised.`, 'success');
+                    }
+                    
+                    if (Math.random() > 0.6) {
+                        addOutput("Shell access obtained! Privilege escalation possible.", 'success');
+                        addToInventory("Remote Shell");
+                    }
+                } else {
+                    addOutput("Exploit failed. Target may be patched or protected.", 'error');
+                    gameState.alertLevel += 15;
+                }
+                updateIndicators();
+            });
+        }
+
+        function decryptTarget(target) {
+            addOutput("Initializing cryptographic analysis...", 'system-message');
+            showProgressBar("Analyzing Encryption", () => {
+                const success = Math.random() > (gameState.mode === 'hard' ? 0.6 : 0.4);
+                if (success) {
+                    addOutput("Decryption successful!", 'success');
+                    
+                    const findings = [
+                        "Administrator password: 'Qw3rty!Admin'",
+                        "Database connection string discovered",
+                        "API keys for external services found", 
+                        "Encrypted communication logs decrypted",
+                        "Financial data access credentials obtained"
+                    ];
+                    
+                    const finding = findings[Math.floor(Math.random() * findings.length)];
+                    addOutput(`Recovered data: ${finding}`, 'data');
+                    
+                    gameState.hackingProgress += 10;
+                    gameState.playerStats.experience += 50;
+                    
+                    if (!gameState.skills.cryptanalysis) {
+                        gameState.skills.cryptanalysis = true;
+                        addOutput("SKILL UNLOCKED: Advanced Cryptanalysis", 'success');
+                    }
+                } else {
+                    addOutput("Decryption failed. Encryption strength too high.", 'error');
+                    addOutput("Try gathering more intelligence or using advanced tools.", 'warning');
+                }
+            });
+        }
+
+        function bypassSecurity(target) {
+            addOutput("Attempting security bypass...", 'warning');
+            showProgressBar("Bypassing Security", () => {
+                const techniques = [
+                    { name: "Social engineering attack successful", success: 0.7 },
+                    { name: "Physical security card cloned", success: 0.6 },
+                    { name: "Network segmentation bypassed", success: 0.5 },
+                    { name: "Biometric scanner spoofed", success: 0.4 },
+                    { name: "Multi-factor authentication bypassed", success: 0.3 }
+                ];
+                
+                const technique = techniques[Math.floor(Math.random() * techniques.length)];
+                const success = Math.random() < technique.success;
+                
+                if (success) {
+                    addOutput(`${technique.name}!`, 'success');
+                    gameState.hackingProgress += 8;
+                    
+                    if (!gameState.skills.social_engineering) {
+                        gameState.skills.social_engineering = true;
+                        addOutput("SKILL UNLOCKED: Social Engineering", 'success');
+                    }
+                } else {
+                    addOutput("Security bypass failed. Countermeasures detected.", 'error');
+                    gameState.alertLevel += 10;
+                }
+            });
+        }
+
+        function toggleStealth() {
+            gameState.stealthMode = !gameState.stealthMode;
+            if (gameState.stealthMode) {
+                addOutput("Stealth mode ACTIVATED. Operations will be quieter but slower.", 'success');
+                addOutput("Alert generation reduced by 60%.", 'data');
+                if (!gameState.skills.evasion) {
+                    gameState.skills.evasion = true;
+                    addOutput("SKILL UNLOCKED: Evasion Techniques", 'success');
+                }
+            } else {
+                addOutput("Stealth mode DEACTIVATED. Normal operation speed restored.", 'warning');
+            }
+        }
+
+        function escalatePrivileges() {
+            addOutput("Attempting privilege escalation...", 'warning');
+            showProgressBar("Escalating Privileges", () => {
+                if (gameState.accessLevel >= 3) {
+                    addOutput("Already have maximum system privileges.", 'data');
+                    return;
+                }
+                
+                const techniques = [
+                    "Kernel exploit successful (CVE-2021-3156)",
+                    "DLL hijacking attack completed", 
+                    "Service account token impersonation",
+                    "Registry manipulation privilege bypass",
+                    "Scheduled task privilege escalation"
+                ];
+                
+                const success = Math.random() > 0.4;
+                if (success) {
+                    gameState.accessLevel++;
+                    const technique = techniques[Math.floor(Math.random() * techniques.length)];
+                    addOutput(`${technique}`, 'success');
+                    addOutput(`Privilege level increased: ${gameState.accessLevel}/3`, 'success');
+                    
+                    if (gameState.accessLevel >= 2) {
+                        addOutput("ADMINISTRATOR ACCESS GRANTED!", 'success');
+                        addToInventory("Admin Token");
+                    }
+                    
+                    if (!gameState.skills.privilege_escalation) {
+                        gameState.skills.privilege_escalation = true;
+                        addOutput("SKILL UNLOCKED: Privilege Escalation", 'success');
+                    }
+                    
+                    gameState.hackingProgress += 15;
+                    gameState.playerStats.experience += 80;
+                } else {
+                    addOutput("Privilege escalation failed. Access controls holding.", 'error');
+                }
+            });
+        }
+
+        function plantBackdoor(target) {
+            addOutput("Installing persistent backdoor access...", 'warning');
+            showProgressBar("Installing Backdoor", () => {
+                const backdoorTypes = [
+                    { name: "Registry persistence backdoor", access: "System startup" },
+                    { name: "Service-based backdoor", access: "Service control" },
+                    { name: "Web shell backdoor", access: "HTTP access" },
+                    { name: "Scheduled task backdoor", access: "Periodic execution" },
+                    { name: "DLL injection backdoor", access: "Process injection" }
+                ];
+                
+                const backdoor = backdoorTypes[Math.floor(Math.random() * backdoorTypes.length)];
+                
+                addOutput(`${backdoor.name} installed successfully!`, 'success');
+                addOutput(`Access method: ${backdoor.access}`, 'data');
+                addOutput(`Backdoor address: 192.168.1.${100 + gameState.backdoors.length}:${3000 + Math.floor(Math.random() * 1000)}`, 'data');
+                
+                gameState.backdoors.push(backdoor);
+                gameState.hackingProgress += 10;
+                
+                if (!gameState.skills.persistence) {
+                    gameState.skills.persistence = true;
+                    addOutput("SKILL UNLOCKED: Persistence Techniques", 'success');
+                }
+            });
+        }
+
+        function analyzeTraffic() {
+            addOutput("Launching network traffic analysis...", 'system-message');
+            showProgressBar("Capturing Packets", () => {
+                addOutput("=== NETWORK TRAFFIC ANALYSIS ===", 'success');
+                
+                const protocols = ['HTTP', 'HTTPS', 'FTP', 'SSH', 'TELNET', 'SMTP', 'DNS'];
+                const sources = ['192.168.1.10', '10.0.0.15', '172.16.0.5', '192.168.1.100'];
+                
+                protocols.forEach(protocol => {
+                    const source = sources[Math.floor(Math.random() * sources.length)];
+                    const packets = Math.floor(Math.random() * 500) + 50;
+                    addOutput(`${protocol.padEnd(8)} ${source.padEnd(15)} ${packets} packets`, 'data');
+                });
+                
+                addOutput("");
+                addOutput("SUSPICIOUS ACTIVITY DETECTED:", 'warning');
+                addOutput("• Unencrypted password transmission on port 23", 'warning');
+                addOutput("• Anomalous data exfiltration pattern detected", 'warning');
+                addOutput("• Possible command injection in HTTP traffic", 'warning');
+                
+                gameState.hackingProgress += 7;
+                addToInventory("Traffic Logs");
+            });
+        }
+
+        function crackWireless(target) {
+            const networkName = target || "NEXUS-CORP-WIFI";
+            addOutput(`Attempting to crack wireless network: ${networkName}`, 'warning');
+            
+            showProgressBar("Cracking WPA2 Handshake", () => {
+                const success = Math.random() > 0.6;
+                if (success) {
+                    const passwords = ["admin123", "password", "nexus2024", "corporate!", "wifi-pass"];
+                    const crackedPass = passwords[Math.floor(Math.random() * passwords.length)];
+                    
+                    addOutput(`Wireless network cracked successfully!`, 'success');
+                    addOutput(`Network: ${networkName}`, 'data');
+                    addOutput(`Password: ${crackedPass}`, 'success');
+                    
+                    gameState.hackingProgress += 12;
+                    addToInventory("WiFi Credentials");
+                } else {
+                    addOutput("Wireless crack failed. Strong encryption detected.", 'error');
+                    addOutput("Try capturing more handshake data.", 'warning');
+                }
+            });
+        }
+
+        function lateralMovement(target) {
+            addOutput("Initiating lateral movement through network...", 'system-message');
+            showProgressBar("Pivoting Through Network", () => {
+                const compromisedNodes = gameState.networkMap.filter(n => n.compromised);
+                if (compromisedNodes.length === 0) {
+                    addOutput("No compromised systems available for pivoting.", 'error');
+                    addOutput("Compromise initial systems first.", 'warning');
+                    return;
+                }
+                
+                const uncompromised = gameState.networkMap.filter(n => !n.compromised && n.type !== 'target');
+                if (uncompromised.length === 0) {
+                    addOutput("All accessible network nodes already compromised.", 'data');
+                    return;
+                }
+                
+                const targetNode = uncompromised[Math.floor(Math.random() * Math.min(3, uncompromised.length))];
+                targetNode.compromised = true;
+                
+                addOutput(`Successfully pivoted to node ${targetNode.id}`, 'success');
+                addOutput("Additional network access gained.", 'success');
+                
+                gameState.hackingProgress += 8;
+            });
+        }
+
+        function coverTracks() {
+            addOutput("Initiating anti-forensics procedures...", 'system-message');
+            showProgressBar("Covering Tracks", () => {
+                const actions = [
+                    "System logs cleared",
+                    "Event viewer entries removed", 
+                    "Browser history wiped",
+                    "Temporary files deleted",
+                    "Registry traces cleaned",
+                    "Network connection logs purged"
+                ];
+                
+                actions.forEach(action => {
+                    addOutput(`• ${action}`, 'success');
+                });
+                
+                gameState.alertLevel = Math.max(0, gameState.alertLevel - 30);
+                addOutput(`Security alert level reduced to ${Math.floor(gameState.alertLevel)}%`, 'success');
+                
+                if (!gameState.skills.evasion) {
+                    gameState.skills.evasion = true;
+                    addOutput("SKILL UNLOCKED: Advanced Evasion", 'success');
+                }
+            });
+        }
+
+        function commandControl(command) {
+            if (gameState.backdoors.length === 0) {
+                addOutput("No active C2 channels available. Install backdoors first.", 'error');
+                return;
+            }
+            
+            addOutput("Executing command through C2 infrastructure...", 'system-message');
+            
+            const commands = {
+                'sysinfo': "System information retrieved",
+                'screenshot': "Desktop screenshot captured", 
+                'keylog': "Keylogger activated",
+                'download': "File download initiated",
+                'upload': "Payload uploaded successfully",
+                'persist': "Persistence mechanism reinforced"
+            };
+            
+            const cmd = command || Object.keys(commands)[Math.floor(Math.random() * Object.keys(commands).length)];
+            const result = commands[cmd] || "Command executed successfully";
+            
+            setTimeout(() => {
+                addOutput(`C2 Response: ${result}`, 'success');
+                gameState.hackingProgress += 5;
+            }, 1000);
+        }
+
+        function generatePayload(type) {
+            addOutput("Generating custom payload...", 'warning');
+            showProgressBar("Compiling Payload", () => {
+                const payloads = [
+                    { name: "Reverse Shell", description: "Establishes remote command access" },
+                    { name: "Keylogger", description: "Captures keyboard input" },
+                    { name: "Screen Recorder", description: "Records desktop activity" },
+                    { name: "Data Harvester", description: "Extracts sensitive files" },
+                    { name: "Privilege Escalator", description: "Exploits elevation vulnerabilities" },
+                    { name: "Network Scanner", description: "Maps internal network topology" }
+                ];
+                
+                const payload = payloads[Math.floor(Math.random() * payloads.length)];
+                
+                addOutput(`Payload generated: ${payload.name}`, 'success');
+                addOutput(`Function: ${payload.description}`, 'data');
+                addOutput(`Size: ${Math.floor(Math.random() * 500) + 50}KB`, 'data');
+                addOutput(`Signature: UNDETECTED`, 'success');
+                
+                addToInventory(payload.name);
+                gameState.hackingProgress += 6;
+            });
+        }
+
+        function reconnaissance(target) {
+            const targetName = target || "nexus-corp.com";
+            addOutput(`Conducting reconnaissance on: ${targetName}`, 'system-message');
+            
+            showProgressBar("Gathering Intelligence", () => {
+                addOutput("=== RECONNAISSANCE REPORT ===", 'success');
+                addOutput(`Target: ${targetName}`, 'data');
+                addOutput("");
+                
+                addOutput("DNS INFORMATION:", 'data');
+                addOutput("  A Record: 203.0.113.10", 'data');
+                addOutput("  MX Record: mail.nexus-corp.com", 'data');
+                addOutput("  NS Record: ns1.nexus-corp.com", 'data');
+                addOutput("");
+                
+                addOutput("WHOIS DATA:", 'data');
+                addOutput("  Registrar: Corporate Domains Inc", 'data');
+                addOutput("  Created: 2015-03-15", 'data');
+                addOutput("  Expires: 2025-03-15", 'data');
+                addOutput("");
+                
+                addOutput("SUBDOMAINS DISCOVERED:", 'warning');
+                const subdomains = ['admin', 'dev', 'test', 'api', 'mail', 'ftp', 'vpn'];
+                subdomains.forEach(sub => {
+                    addOutput(`  • ${sub}.${targetName}`, 'warning');
+                });
+                
+                gameState.hackingProgress += 8;
+                if (!gameState.skills.reconnaissance) {
+                    gameState.skills.reconnaissance = true;
+                    addOutput("SKILL UNLOCKED: Advanced Reconnaissance", 'success');
+                }
+            });
+        }
+
+        function osintGathering(subject) {
+            const target = subject || "nexus corporation";
+            addOutput(`Gathering OSINT on: ${target}`, 'system-message');
+            
+            showProgressBar("Mining Public Data", () => {
+                addOutput("=== OPEN SOURCE INTELLIGENCE ===", 'success');
+                addOutput("");
+                
+                addOutput("SOCIAL MEDIA PROFILES:", 'data');
+                addOutput("  • CEO: John Anderson (@john_nexus)", 'data');
+                addOutput("  • CTO: Sarah Chen (@sarahtech)", 'data');
+                addOutput("  • CISO: Mike Rodriguez (@mikesec)", 'data');
+                addOutput("");
+                
+                addOutput("EMPLOYEE DATA:", 'warning');
+                addOutput("  • Total employees: ~1,200", 'data');
+                addOutput("  • IT Department: 85 people", 'data');
+                addOutput("  • Security Team: 12 people", 'data');
+                addOutput("");
+                
+                addOutput("LEAKED CREDENTIALS FOUND:", 'warning');
+                addOutput("  • Database breach 2022: 450 employee emails", 'warning');
+                addOutput("  • Password patterns: FirstnameYear format", 'warning');
+                addOutput("  • Common passwords: Nexus2024, Password123", 'warning');
+                
+                gameState.hackingProgress += 7;
+                addToInventory("Employee List");
+                addToInventory("Password Dictionary");
+            });
+        }
+
+        function returnHome() {
+            addOutput("Terminating secure connection...", 'system-message');
+            addOutput("Returning to main menu...", 'data');
+            
+            setTimeout(() => {
+                document.getElementById('terminal').style.display = 'none';
+                document.getElementById('homeScreen').style.display = 'flex';
+                
+                // Reset game state
+                gameState = {
+                    ...gameState,
+                    stage: 0,
+                    hackingProgress: 0,
+                    accessLevel: 0,
+                    currentLayer: 0,
+                    timeRemaining: 1800,
+                    alertLevel: 0,
+                    stealthMode: false,
+                    backdoors: [],
+                    discoveredVulns: [],
+                    inventory: [],
+                    commandHistory: [],
+                    vaultLayers: [
+                        { name: 'perimeter', bypassed: false, difficulty: 1 },
+                        { name: 'firewall', bypassed: false, difficulty: 2 },
+                        { name: 'ids', bypassed: false, difficulty: 3 },
+                        { name: 'encryption', bypassed: false, difficulty: 4 },
+                        { name: 'biometric', bypassed: false, difficulty: 5 },
+                        { name: 'quantum', bypassed: false, difficulty: 6 },
+                        { name: 'ai_defense', bypassed: false, difficulty: 7 },
+                        { name: 'core', bypassed: false, difficulty: 8 }
+                    ],
+                    networkMap: Array(64).fill().map((_, i) => ({
+                        id: i,
+                        type: i === 63 ? 'target' : 'node',
+                        compromised: false,
+                        difficulty: Math.floor(Math.random() * 5) + 1
+                    }))
+                };
+                
+                // Clear terminal
+                document.getElementById('output').innerHTML = '';
+            }, 2000);
+        }
+
+        function exfiltrateData() {
+            addOutput("Initiating data exfiltration protocol...", 'success');
+            addOutput(">>> ACCESSING NEXUS VAULT CORE <<<", 'success');
+            
+            showProgressBar("Extracting Classified Data", () => {
+                addOutput("=== MISSION ACCOMPLISHED! ===", 'success');
+                addOutput("");
+                addOutput("CLASSIFIED DATA SUCCESSFULLY EXTRACTED:", 'success');
+                addOutput("");
+                
+                const dataFiles = [
+                    "Project_Blackout_Specs.zip (2.4 GB)",
+                    "Quantum_Encryption_Keys.enc (156 MB)", 
+                    "Personnel_Database.sql (892 MB)",
+                    "Financial_Records_2024.xlsx (445 MB)",
+                    "Security_Protocols.pdf (78 MB)",
+                    "Executive_Communications.pst (1.2 GB)",
+                    "Source_Code_Repository.tar.gz (3.1 GB)",
+                    "Biometric_Templates.db (234 MB)"
+                ];
+                
+                dataFiles.forEach(file => {
+                    addOutput(`  • ${file}`, 'data');
+                });
+                
+                addOutput("");
+                addOutput("=== MISSION STATISTICS ===", 'system-message');
+                addOutput(`Time Completed: ${Math.floor((1800 - gameState.timeRemaining) / 60)} minutes`, 'data');
+                addOutput(`Security Layers Bypassed: ${gameState.currentLayer}/${gameState.vaultLayers.length}`, 'data');
+                addOutput(`Final Alert Level: ${Math.floor(gameState.alertLevel)}%`, 'data');
+                addOutput(`Skills Unlocked: ${Object.values(gameState.skills).filter(s => s).length}`, 'data');
+                addOutput(`Experience Gained: ${gameState.playerStats.experience}`, 'data');
+                
+                addOutput("");
+                addOutput("=== TEAM FEEDBACK ===", 'character-message');
+                addOutput("[GHOST]: Outstanding work! Clean infiltration, minimal traces.", 'character-message');
+                addOutput("[NOVA]: Perfect execution. The social engineering paid off beautifully.", 'character-message');
+                addOutput("[CIPHER]: Impressive cryptographic work. Those keys were well protected.", 'character-message');
+                addOutput("[PHOENIX]: Exfil complete. All data secured. Well done, operative.", 'character-message');
+                
+                addOutput("");
+                addOutput(">>> DISCONNECTING FROM NEXUS SYSTEMS <<<", 'success');
+                addOutput(">>> MISSION STATUS: COMPLETE <<<", 'success');
+                addOutput("");
+                
+                if (gameState.mode === 'easy') {
+                    addOutput("🎉 CONGRATULATIONS! You've completed your first cyber infiltration!", 'success');
+                    addOutput("", '');
+                    addOutput("=== WHAT YOU LEARNED ===", 'success');
+                    addOutput("✓ Network reconnaissance and vulnerability scanning", 'data');
+                    addOutput("✓ Multi-layered security system penetration", 'data');
+                    addOutput("✓ Team coordination and intelligence gathering", 'data');
+                    addOutput("✓ Stealth techniques and alert management", 'data');
+                    addOutput("✓ Data exfiltration and mission completion", 'data');
+                    addOutput("", '');
+                    addOutput("🚀 READY FOR MORE? Try 'Elite Hacker' mode for advanced challenges!", 'warning');
+                    addOutput("💾 Don't forget to use 'Export Save' to keep your progress!", 'data');
+                    addOutput("");
+                }
+                
+                addOutput("Type 'home' to return to main menu for another mission!", 'system-message');
+                
+                // Update player stats
+                gameState.playerStats.missionsCompleted++;
+                gameState.playerStats.experience += 500;
+                gameState.playerStats.successRate = Math.floor((gameState.playerStats.missionsCompleted / (gameState.playerStats.missionsCompleted + 1)) * 100);
+                
+                if (gameState.playerStats.experience >= 1000) {
+                    gameState.playerStats.securityLevel = 'CLASSIFIED';
+                } else if (gameState.playerStats.experience >= 500) {
+                    gameState.playerStats.securityLevel = 'RESTRICTED';
+                } else {
+                    gameState.playerStats.securityLevel = 'CONFIDENTIAL';
+                }
+                
+                saveProgress();
+            });
+        }
+
+        function showProgressBar(operation, callback) {
+            const output = document.getElementById('output');
+            const progressDiv = document.createElement('div');
+            progressDiv.innerHTML = `
+                <div>${operation}...</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="currentProgress"></div>
+                </div>
+            `;
+            output.appendChild(progressDiv);
+            output.scrollTop = output.scrollHeight;
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 15 + 5;
+                const progressBar = document.getElementById('currentProgress');
+                if (progressBar) {
+                    progressBar.style.width = Math.min(100, progress) + '%';
+                }
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(callback, 300);
+                }
+            }, 150);
+        }
+
+        function addToInventory(item) {
+            if (!gameState.inventory.includes(item)) {
+                gameState.inventory.push(item);
+            }
+        }
+
+        function triggerSecurityResponse() {
+            const responses = [
+                () => {
+                    addOutput("[ALERT] Intrusion detection system activated!", 'alert');
+                    addOutput("Security sweep in progress. Maintaining low profile...", 'warning');
+                    gameState.alertLevel += 20;
+                },
+                () => {
+                    addOutput("[ALERT] Network traffic anomaly detected!", 'alert');
+                    addOutput("Firewall rules updated. Some attack vectors blocked.", 'warning');
+                    gameState.alertLevel += 15;
+                },
+                () => {
+                    addOutput("[GHOST]: They're onto us! Switch to backup communication channel.", 'character-message');
+                    gameState.characters.ghost.status = 'hidden';
+                    setTimeout(() => gameState.characters.ghost.status = 'online', 30000);
+                },
+                () => {
+                    addOutput("[ALERT] Security personnel dispatched to server room!", 'alert');
+                    addOutput("Physical security increased. Remote attacks preferred.", 'warning');
+                },
+                () => {
+                    addOutput("[SYSTEM] Failed login attempts logged. Account lockout imminent.", 'error');
+                    addOutput("Consider using social engineering or alternative access methods.", 'warning');
+                }
+            ];
+            
+            const response = responses[Math.floor(Math.random() * responses.length)];
+            setTimeout(response, 1000 + Math.random() * 2000);
+        }
+
+        function updateIndicators() {
+            const indicators = [
+                'networkStatus', 'securityStatus', 'systemStatus', 
+                'encryptionStatus', 'accessStatus', 'alertStatus'
+            ];
+            
+            // Network status
+            const networkProgress = (gameState.networkMap.filter(n => n.compromised).length / gameState.networkMap.length) * 100;
+            document.getElementById('networkStatus').className = 
+                networkProgress > 50 ? 'indicator green' : networkProgress > 20 ? 'indicator blue' : 'indicator red';
+            
+            // Security status
+            document.getElementById('securityStatus').className = 
+                gameState.currentLayer > 4 ? 'indicator green' : gameState.currentLayer > 2 ? 'indicator orange' : 'indicator red';
+            
+            // System status
+            document.getElementById('systemStatus').className = 
+                gameState.accessLevel >= 2 ? 'indicator green' : gameState.accessLevel >= 1 ? 'indicator blue' : 'indicator red';
+            
+            // Encryption status
+            const hasDecryption = gameState.skills.cryptanalysis || gameState.inventory.includes('Decryption Key');
+            document.getElementById('encryptionStatus').className = 
+                hasDecryption ? 'indicator green' : 'indicator red';
+            
+            // Access status
+            document.getElementById('accessStatus').className = 
+                gameState.backdoors.length > 0 ? 'indicator green' : gameState.skills.persistence ? 'indicator blue' : 'indicator red';
+            
+            // Alert status
+            document.getElementById('alertStatus').className = 
+                gameState.alertLevel < 30 ? 'indicator green' : gameState.alertLevel < 70 ? 'indicator orange' : 'indicator red';
+        }
+
+        function gameOver(reason) {
+            addOutput("");
+            addOutput("=== MISSION FAILED ===", 'error');
+            
+            if (reason === 'time') {
+                addOutput("Time limit exceeded! Security systems have been alerted.", 'error');
+                addOutput("Emergency extraction protocol activated.", 'warning');
+            } else if (reason === 'detected') {
+                addOutput("Maximum alert level reached! Mission compromised.", 'error');
+                addOutput("Authorities have been notified. Aborting operation.", 'warning');
+            }
+            
+            addOutput("");
+            addOutput("[PHOENIX]: Extraction complete. Live to hack another day.", 'character-message');
+            addOutput("");
+            addOutput("Type 'home' to return to main menu and try again.", 'system-message');
+        }
+
+        // Tutorial and utility functions
+        function showTutorial() {
+            alert("🎯 NEXUS CYBER INFILTRATION TUTORIAL\n\n" +
+                  "=== GETTING STARTED ===\n" +
+                  "1. Choose 'Novice Operative' for learning mode with helpful hints\n" +
+                  "2. Choose 'Elite Hacker' for realistic penetration testing tools\n\n" +
+                  "=== BASIC WORKFLOW ===\n" +
+                  "1. Use 'scan' to discover vulnerabilities in target systems\n" +
+                  "2. Use 'hack' to attack security layers one by one\n" +
+                  "3. Check 'status' to monitor progress and alert levels\n" +
+                  "4. Talk to team members: 'talk ghost', 'talk nova', etc.\n" +
+                  "5. Use 'exfiltrate' when all layers are breached to complete mission\n\n" +
+                  "=== HELPFUL COMMANDS ===\n" +
+                  "• 'help' - See all available commands\n" +
+                  "• 'stealth' - Reduce detection (slower but safer)\n" +
+                  "• 'exploit [vulnerability]' - Target specific weaknesses\n" +
+                  "• 'inventory' - Check collected tools and data\n" +
+                  "• 'skills' - View unlocked abilities\n\n" +
+                  "=== PRO TIPS ===\n" +
+                  "💡 Your team gives different advice - talk to all of them!\n" +
+                  "💡 Failed attacks increase alert level - use stealth when needed\n" +
+                  "💡 Experiment! This is a safe learning environment\n" +
+                  "💡 Save your progress with Export Save button");
+        }
+
+        function showCredits() {
+            alert("NEXUS CYBER INFILTRATION\n\nDeveloped by: Ryan Panda\nInspired by: Real penetration testing\nSpecial thanks: Cybersecurity community\n\nThis is a simulation for educational purposes only.");
+        }
+
+        function resetProgress() {
+            if (confirm("Are you sure you want to reset all progress? This cannot be undone.")) {
+                localStorage.removeItem('nexus_hacker_save');
+                gameState.playerStats = {
+                    experience: 0,
+                    missionsCompleted: 0,
+                    successRate: 0,
+                    securityLevel: 'NONE'
+                };
+                updateStatsDisplay();
+                alert("Progress reset successfully!");
+            }
+        }
+
+        function exportSave() {
+            const saveData = {
+                playerStats: gameState.playerStats,
+                timestamp: Date.now(),
+                version: "3.2.1"
+            };
+            
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(saveData, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", "nexus_save_" + Date.now() + ".json");
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+        }
+
+        function importSave() {
+            document.getElementById('saveFileInput').click();
+        }
+
+        function loadSaveFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const saveData = JSON.parse(e.target.result);
+                    
+                    // Validate save data
+                    if (!saveData.playerStats || !saveData.version) {
+                        alert("Invalid save file format!");
+                        return;
+                    }
+                    
+                    // Check version compatibility
+                    if (saveData.version !== "3.2.1") {
+                        const proceed = confirm("This save file is from a different version (" + saveData.version + "). Loading it might cause issues. Continue anyway?");
+                        if (!proceed) return;
+                    }
+                    
+                    // Load the save data
+                    gameState.playerStats = {
+                        experience: saveData.playerStats.experience || 0,
+                        missionsCompleted: saveData.playerStats.missionsCompleted || 0,
+                        successRate: saveData.playerStats.successRate || 0,
+                        securityLevel: saveData.playerStats.securityLevel || 'NONE'
+                    };
+                    
+                    // Save to localStorage
+                    localStorage.setItem('nexus_hacker_save', JSON.stringify({
+                        playerStats: gameState.playerStats,
+                        timestamp: saveData.timestamp || Date.now()
+                    }));
+                    
+                    // Update display
+                    updateStatsDisplay();
+                    
+                    alert("Save file loaded successfully!\nMissions Completed: " + gameState.playerStats.missionsCompleted + 
+                          "\nExperience Points: " + gameState.playerStats.experience +
+                          "\nSecurity Level: " + gameState.playerStats.securityLevel);
+                          
+                } catch (error) {
+                    alert("Error loading save file: " + error.message);
+                }
+            };
+            
+            reader.readAsText(file);
+            
+            // Clear the input so the same file can be loaded again if needed
+            event.target.value = '';
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            loadProgress();
+            updateStatsDisplay();
+        };
+
+        // Handle window resize and cleanup
+        window.addEventListener('beforeunload', () => {
+            saveProgress();
+        });
+    </script>
+</body>
+</html>
